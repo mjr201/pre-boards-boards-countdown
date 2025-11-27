@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Class X Countdown</title>
+
+<style>
+:root {
+    --bg-light: linear-gradient(135deg,#E6E6FA,#87CEEB,#FFB6C1);
+    --bg-dark: #050507;
+    --neon-color: #00eaff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    min-height:100vh;
+    font-family:Inter,system-ui;
+    background:var(--bg-light);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:10px;
+    overflow:hidden;
+    position:relative;
+    color:white;
+    transition:0.5s ease;
+}
+
+body.dark { background:var(--bg-dark); }
+
+/* PARTICLES */
+body:not(.dark) .particle {
+    background:#ffffff !important;
+    box-shadow:0 0 12px #ffffff, 0 0 22px #ffffff !important;
+}
+body.dark .particle {
+    background:#4da6ff !important;
+    box-shadow:0 0 18px #4da6ff, 0 0 36px #4da6ff !important;
+}
+.particle {
+    position:absolute;
+    width:11px;height:11px;
+    border-radius:50%;
+    animation:floatAround 10s infinite ease-in-out;
+    opacity:0.85;
+}
+@keyframes floatAround {
+    0%   { transform:translate(0,0); }
+    25%  { transform:translate(30px,-15px); }
+    50%  { transform:translate(-25px,30px); }
+    75%  { transform:translate(25px,45px); }
+    100% { transform:translate(0,0); }
+}
+
+/* SIDE BY SIDE WRAPPER */
+.wrapper {
+    width:100%;
+    max-width:1450px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+/* COUNTDOWN CARD (BIGGER AGAIN) */
+.container {
+    width:455px;          /* increased */
+    padding:34px;         /* increased */
+    border-radius:26px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(8px);
+    text-align:center;
+    box-shadow:0 0 28px rgba(255,255,255,0.28);
+    animation:floatWave 4s ease-in-out infinite;
+}
+
+body.dark .container {
+    background:rgba(255,255,255,0.06);
+    box-shadow:0 0 38px var(--neon-color);
+}
+
+/* WAVE */
+@keyframes floatWave {
+    0% { transform:translateY(0px); }
+    50% { transform:translateY(-10px); }
+    100% { transform:translateY(0px); }
+}
+
+/* TITLES */
+.label-title {
+    font-size:36px;
+    font-weight:900;
+    margin-bottom:16px;
+    text-shadow:0 0 15px var(--neon-color);
+}
+
+/* BOXES */
+.boxes {
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+}
+
+/* COUNTDOWN BOXES (BIGGER AGAIN) */
+.box {
+    width:165px;         /* increased */
+    padding:22px 14px;   /* increased */
+    border:3px solid rgba(255,255,255,0.85);
+    border-radius:22px;
+    background:rgba(255,255,255,0.16);
+    backdrop-filter:blur(6px);
+
+    animation:pulseGlow 2.5s infinite ease-in-out,
+             neonFlash 6s infinite ease-in-out;
+}
+
+body.dark .box {
+    border-color:var(--neon-color);
+    box-shadow:0 0 24px var(--neon-color),0 0 36px var(--neon-color);
+    background:rgba(255,255,255,0.08);
+}
+
+/* ELECTRIC BORDER */
+.box::before {
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    border-radius:20px;
+    animation:electricBorder 1.6s linear infinite;
+}
+
+@keyframes electricBorder {
+    0% { box-shadow:0 0 12px var(--neon-color); }
+    50% { box-shadow:0 0 26px var(--neon-color); }
+    100% { box-shadow:0 0 12px var(--neon-color); }
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow:0 0 14px var(--neon-color); }
+    50% { box-shadow:0 0 26px var(--neon-color); }
+    100% { box-shadow:0 0 14px var(--neon-color); }
+}
+
+@keyframes neonFlash {
+    0%   { filter:brightness(1); }
+    10%  { filter:brightness(1.6); }
+    12%  { filter:brightness(0.6); }
+    13%  { filter:brightness(2); }
+    20%  { filter:brightness(1); }
+}
+
+/* NUMBERS */
+.number {
+    font-size:38px;
+    font-weight:900;
+    margin-bottom:6px;
+}
+.label { font-size:14px; letter-spacing:1.3px; opacity:0.9; }
+
+/* FOOTER (MOVE UP MORE) */
+.footer {
+    position:fixed;
+    bottom:45px;      /* moved from 28px ? 45px */
+    left:50%;
+    transform:translateX(-50%);
+    font-size:18px;
+    font-weight:700;
+    opacity:1;
+    text-shadow:0 0 10px var(--neon-color);
+}
+
+/* DARK MODE TOGGLE */
+.toggle-wrap {
+    position:fixed;
+    top:20px; right:20px;
+    z-index:50;
+}
+.toggle {
+    width:60px;height:32px;
+    border-radius:20px;
+    background:#fff;
+    cursor:pointer;
+    position:relative;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+body.dark .toggle { background:#111; }
+.circle {
+    width:24px;height:24px;
+    background:#000;
+    border-radius:50%;
+    position:absolute;
+    top:4px; left:4px;
+    transition:0.4s;
+}
+body.dark .circle { left:32px; background:#fff; }
+</style>
+</head>
+
+<body>
+
+<!-- DARK MODE -->
+<div class="toggle-wrap">
+  <div class="toggle" id="themeToggle"><div class="circle"></div></div>
+</div>
+
+<div id="particles"></div>
+
+<!-- SIDE BY SIDE COUNTDOWNS -->
+<div class="wrapper">
+
+    <!-- PRE BOARD -->
+    <div class="container">
+        <div class="label-title">Pre-Boards 1<br>(8 Dec 2025)</div>
+
+        <div class="boxes">
+            <div class="box"><div class="number" id="p_days">0</div><div class="label">Days</div></div>
+            <div class="box"><div class="number" id="p_hours">00</div><div class="label">Hours</div></div>
+            <div class="box"><div class="number" id="p_minutes">00</div><div class="label">Minutes</div></div>
+            <div class="box"><div class="number" id="p_seconds">00</div><div class="label">Seconds</div></div>
+        </div>
+    </div>
+
+    <!-- BOARD -->
+    <div class="container">
+        <div class="label-title">Boards<br>(17 Feb 2026)</div>
+
+        <div class="boxes">
+            <div class="box"><div class="number" id="days">0</div><div class="label">Days</div></div>
+            <div class="box"><div class="number" id="hours">00</div><div class="label">Hours</div></div>
+            <div class="box"><div class="number" id="minutes">00</div><div class="label">Minutes</div></div>
+            <div class="box"><div class="number" id="seconds">00</div><div class="label">Seconds</div></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">Designed by Manan</div>
+
+<script>
+/* PARTICLES */
+for (let i = 0; i < 45; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.top = Math.random() * 100 + 'vh';
+  p.style.animationDuration = (6 + Math.random() * 6) + 's';
+  p.style.opacity = 0.6 + Math.random() * 0.4;
+  document.body.appendChild(p);
+}
+
+/* DATES */
+const PREBOARD = new Date(2025, 11, 8, 0, 0, 0);
+const BOARD = new Date(2026, 1, 17, 0, 0, 0);
+
+function updateCountdown(target, d, h, m, s) {
+  const now = new Date();
+  let diff = target - now;
+  if (diff < 0) diff = 0;
+
+  d.textContent = Math.floor(diff/(1000*60*60*24));
+  h.textContent = String(Math.floor(diff/(1000*60*60)) % 24).padStart(2,'0');
+  m.textContent = String(Math.floor(diff/(1000*60)) % 60).padStart(2,'0');
+  s.textContent = String(Math.floor(diff/1000) % 60).padStart(2,'0');
+}
+
+/* ELEMENTS */
+const p_days=document.getElementById("p_days");
+const p_hours=document.getElementById("p_hours");
+const p_minutes=document.getElementById("p_minutes");
+const p_seconds=document.getElementById("p_seconds");
+
+const daysEl=document.getElementById("days");
+const hoursEl=document.getElementById("hours");
+const minutesEl=document.getElementById("minutes");
+const secondsEl=document.getElementById("seconds");
+
+/* TIMER */
+setInterval(()=>{
+  updateCountdown(PREBOARD, p_days,p_hours,p_minutes,p_seconds);
+  updateCountdown(BOARD, daysEl,hoursEl,minutesEl,secondsEl);
+},1000);
+
+/* DARK MODE */
+document.getElementById("themeToggle").onclick=()=>{
+  document.body.classList.toggle("dark");
+};
+</script>
+
+</body>
+</html>
